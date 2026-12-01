@@ -464,13 +464,14 @@ async function render(){
   btn.disabled = false;
 }
 function card(k, v){ return el("div",{class:"card"}, el("div",{class:"k"},k), el("div",{class:"v"},v)); }
+function fmtDb(v){ return v != null && v > 200 ? "∞ dB" : fmt(v,1) + " dB"; }   // no reflected energy at all (e.g. the anechoic preset)
 function fmt(v, d=2){ return (v == null || !isFinite(v)) ? "–" : (+v).toFixed(d); }
 function showResult(r){
   const a = r.analysis || {}, b = a.broadband || {}, i = r.info || {};
   const c = $("#cards"); c.innerHTML = "";
   const t1k = a.bands && a.bands["1000"] ? a.bands["1000"].T30 : null;
   c.append(card("length", fmt(i.length_s) + " s"), card("T30 @1k", fmt(t1k) + " s"), card("EDT broadband", fmt(b.EDT) + " s"),
-           card("C80", fmt(b.C80,1) + " dB"), card("D50", fmt(b.D50)), card("DRR", fmt(a.DRR_dB,1) + " dB"),
+           card("C80", fmtDb(b.C80)), card("D50", fmt(b.D50)), card("DRR", fmtDb(a.DRR_dB)),
            card("channels", String(i.channels || 1)), card("render", r.seconds + " s"));
   if (i.room_volume_m3) c.append(card("volume", fmt(i.room_volume_m3,0) + " m³"), card("mixing time", fmt(i.mixing_time_ms,0) + " ms"), card("Schroeder f", fmt(i.schroeder_hz,0) + " Hz"));
   if (r.files.report){ $("#repImg").src = r.files.report; $("#repHint").textContent = ""; }

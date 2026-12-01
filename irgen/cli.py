@@ -35,7 +35,7 @@ def render_preset(preset, outdir, name=None, quiet=False, progress=None, analysi
     """Render a preset dict, write wav(s) and json; with analysis (default: output.write_report)
     also the analysis report(s). Returns a summary dict."""
     from .engine import generate
-    from .export import write_json, write_wav
+    from .export import write_json, write_multichannel
 
     t0 = time.time()
     ir, fs, info, cfg = generate(preset)
@@ -45,25 +45,7 @@ def render_preset(preset, outdir, name=None, quiet=False, progress=None, analysi
     oc = cfg["output"]
     fmt, dith, seed = oc.get("format", "PCM_24"), oc.get("dither", True), cfg.get("seed", 1)
     files = {"wav": [], "report": None, "mc_report": None}
-    multi = ir.ndim == 2
-    if not multi:
-        wav = os.path.join(outdir, f"{base}.wav")
-        write_wav(wav, ir, fs, fmt, dith, seed)
-        files["wav"].append(wav)
-    else:
-        mode = cfg["multichannel"].get("export", "interleaved")
-        if mode in ("interleaved", "both"):
-            wav = os.path.join(outdir, f"{base}_{ir.shape[0]}ch.wav")
-            write_wav(wav, ir.T, fs, fmt, dith, seed)
-            files["wav"].append(wav)
-        if mode in ("separate", "both"):
-            sub = os.path.join(outdir, f"{base}_channels")
-            os.makedirs(sub, exist_ok=True)
-            for ch in range(ir.shape[0]):
-                w = os.path.join(sub, f"{base}_ch{ch + 1:02d}.wav")
-                write_wav(w, ir[ch], fs, fmt, dith, seed + ch)
-                files["wav"].append(w)
-        files["channel_preview"] = []
+    files["wav"] = write_multichannel(outdir, base, ir, fs, cfg["multichannel"].get("export", "interleaved"), fmt, dith, seed)
     info["render_seconds"] = round(dt, 2)
     jpath = os.path.join(outdir, f"{base}.json")
     write_json(jpath, {"info": info, "resolved_preset": cfg})

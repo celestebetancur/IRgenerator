@@ -1,0 +1,15 @@
+{
+  "name": "anechoic",
+  "_comment": "Ideal anechoic: one clean impulse (direct sound only, no reflections, no tail, no air absorption; flat response). A perfectly dry reference, e.g. the dry end of a blend. For a realistic chamber use anechoic_chamber.",
+  "early": {
+    "source": "none"
+  },
+  "late": {
+    "source": "none"
+  },
+  "output": {
+    "length_s": 0.05,
+    "lead_ms": 1.0,
+    "dc_highpass_hz": 0
+  }
+}

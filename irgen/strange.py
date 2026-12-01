@@ -49,6 +49,7 @@ DEFAULTS = {
         "peak_dbfs": -1.0,
         "format": "PCM_24",
         "dither": True,
+        "export": "interleaved",     # multichannel files: interleaved | separate | both (as in the standard engine)
     },
     "space": {
         "shape": "sphere",           # box | sphere | cylinder | pipe | bottle
@@ -926,7 +927,7 @@ def generate_strange(preset, imported=None):
 
 def render_strange(preset, outdir, name=None, imported=None, quiet=True, analysis=True):
     """Render, write wav + json; with analysis also the analysis report. Returns a summary dict."""
-    from .export import write_json, write_wav
+    from .export import write_json, write_multichannel
 
     t0 = time.time()
     ir, fs, info, cfg, disp = generate_strange(preset, imported)
@@ -934,20 +935,21 @@ def render_strange(preset, outdir, name=None, imported=None, quiet=True, analysi
     base = name or cfg.get("name") or "strange"
     os.makedirs(outdir, exist_ok=True)
     oc = cfg["output"]
-    wav = os.path.join(outdir, f"{base}.wav")
-    write_wav(wav, ir if ir.ndim == 1 else ir.T, fs, oc.get("format", "PCM_24"), oc.get("dither", True), cfg.get("seed", 1))
+    wavs = write_multichannel(outdir, base, ir, fs, oc.get("export", "interleaved"), oc.get("format", "PCM_24"),
+                              oc.get("dither", True), cfg.get("seed", 1))
+    wav = wavs[0]
     info["render_seconds"] = round(dt, 2)
     jpath = os.path.join(outdir, f"{base}.json")
     write_json(jpath, {"info": info, "resolved_preset": cfg})
     res = {"ir": ir, "fs": fs, "info": info, "cfg": cfg, "analysis": None, "table": "", "display": disp,
-           "outdir": outdir, "base": base, "files": {"wav": wav, "report": None, "json": jpath}}
+           "outdir": outdir, "base": base, "files": {"wav": wav, "wavs": wavs, "report": None, "json": jpath}}
     if analysis:
         res.update(analyze_strange(ir, fs, info, cfg, outdir, base))
         res["files"]["report"] = res["report"]
     if not quiet:
         if res["table"]:
             print(res["table"])
-        print(f"-> {wav}  ({ir.shape[-1] / fs:.2f} s, rendered in {dt:.1f} s)")
+        print(f"-> {wav}{f'  (+{len(wavs) - 1} more)' if len(wavs) > 1 else ''}  ({ir.shape[-1] / fs:.2f} s, rendered in {dt:.1f} s)")
     return res
 
 

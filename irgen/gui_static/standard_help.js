@@ -112,7 +112,7 @@ sec("mc", "Multichannel (1–64 decorrelated)",
   "multichannel.receiver_jitter_m": {t: "Mic jitter (no array)", s: "Random mic displacement per channel when no array is set.", b: ``, d: `Gaussian σ in metres; channel 1 stays in place.`},
   "multichannel.time_jitter_ms": {t: "Time jitter", s: "Per-channel time variation of the parametric reflections.", b: ``, d: `Gaussian σ (ms), in jitter mode.`},
   "multichannel.gain_jitter_db": {t: "Gain jitter", s: "Per-channel level variation of the parametric reflections.", b: ``, d: `Gaussian σ (dB).`},
-  "multichannel.export": {t: "Export", s: "One interleaved N-channel WAV, separate mono files, or both.", b: ``, d: `Separate files go into &lt;name&gt;_channels/.`},
+  "multichannel.export": {t: "Export", s: "One interleaved N-channel WAV, separate mono files, or both.", b: ``, d: `Interleaved: &lt;name&gt;_&lt;N&gt;ch.wav. Separate files go into &lt;name&gt;_channels/. Re-rendering removes the previous files of the same name first, so no stale layout is left behind.`},
 });
 
 sec("eq", "EQ",

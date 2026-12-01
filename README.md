@@ -312,6 +312,8 @@ Types: `peak`, `lowshelf`, `highshelf`, `lowpass`, `highpass` (`order` > 2 = But
 | `tapped_reflections` | hand-placed reflections + parametric tail |
 | `multichannel_hall_64` | 64 independent, perceptually matched hall IRs; partly coherent bass; interleaved + separate export |
 | `spaced_array_room_8` | physical room recorded with an 8-mic circle array (diffuse-field coherence, per-mic direct and early sound) |
+| `anechoic` | ideal free field: one clean impulse (no reflections, no tail, flat); the perfectly dry reference, e.g. the dry end of a blend |
+| `anechoic_chamber` | wedge-lined chamber (99 % absorption above about 100 Hz): mostly direct sound, residual reflections 20–25 dB down, T60 about 0.03 s |
 
 ## Known limits
 

@@ -1,0 +1,119 @@
+{
+  "name": "anechoic_chamber",
+  "_comment": "Wedge-lined anechoic chamber (6 x 5 x 4 m): about 99 % absorption above 100 Hz, less in the deep bass. Mostly direct sound; the residual reflections are 20-25 dB down and the room dies away in about 30 ms, as in a real chamber.",
+  "room": {
+    "dimensions": [
+      6.0,
+      5.0,
+      4.0
+    ],
+    "materials": {
+      "default": [
+        0.9,
+        0.97,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ],
+      "west": [
+        0.9,
+        0.97,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ],
+      "east": [
+        0.9,
+        0.97,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ],
+      "south": [
+        0.9,
+        0.97,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ],
+      "north": [
+        0.9,
+        0.97,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ],
+      "floor": [
+        0.9,
+        0.97,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ],
+      "ceiling": [
+        0.9,
+        0.97,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "scattering": 0.1,
+    "source": {
+      "position": [
+        2.0,
+        2.5,
+        2.0
+      ]
+    },
+    "receiver": {
+      "position": [
+        4.0,
+        2.5,
+        2.0
+      ],
+      "orientation": [
+        180,
+        0
+      ]
+    },
+    "image_jitter_m": 0.0,
+    "modal": {
+      "enabled": false
+    }
+  },
+  "late": {
+    "calibrate": 0
+  },
+  "output": {
+    "lead_ms": 1.0
+  }
+}

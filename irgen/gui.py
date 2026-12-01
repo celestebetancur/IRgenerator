@@ -393,7 +393,8 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(200, {
             "name": name, "seconds": round(time.time() - t0, 2), "info": res["info"], "analysis": res["analysis"],
             "table": res["table"], "display": res["display"],
-            "files": {"wav": url(f["wav"]), "wav_path": f["wav"], "report": None, "json": url(f["json"]),
+            "files": {"wav": url(f["wav"]), "wav_path": f["wav"], "n_wav": len(f["wavs"]),
+                      "wav_dir": str(outdir), "report": None, "json": url(f["json"]),
                       "preview": url(outdir / "_preview.wav")},
             "envelope": {"hop_s": hop / fs, "db": np.round(np.maximum(env, -120), 1).tolist()},
         })

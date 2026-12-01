@@ -552,6 +552,7 @@ function build(){
     el("div",{class:"hint"},"1–64 decorrelated channels in one interleaved WAV. Width: 0 = identical channels, 1 = fully decorrelated. Preview plays channels 1–2; pick any pair for Audition."),
     row("Sample rate", sel("output.sample_rate", [44100,48000,88200,96000])),
     row("Format", sel("output.format", ["PCM_16","PCM_24","PCM_32","FLOAT"])),
+    row("Export", sel("output.export", [["interleaved","one interleaved WAV"],["separate","one mono WAV per channel"],["both","both"]])),
     row("Length", ...num("output.length_s",{min:0.05,max:60,step:0.05,unit:"s",auto:true})),
     row("Max length", ...num("output.max_length_s",{min:0.5,max:60,step:0.5,unit:"s"})),
     row("Auto-length floor", ...num("output.trim_db",{min:30,max:120,step:1,unit:"dB"})),
@@ -626,7 +627,8 @@ function showResult(r){
   if (r.files.report){ $("#repImg").src = r.files.report; $("#repHint").textContent = ""; }
   else { $("#repImg").removeAttribute("src"); $("#repHint").textContent = "Press Analyze for the report and measured T30."; }
   $("#prevAudio").src = r.files.preview;
-  $("#dlinfo").textContent = `${i.channels || 1}-channel wav → ${r.files.wav_path}`;
+  const nch = i.channels || 1, nw = r.files.n_wav || 1;
+  $("#dlinfo").textContent = nw > 1 ? `${nw} wav files (${S.output.export}) → ${r.files.wav_dir}` : `${nch}-channel wav → ${r.files.wav_path}`;
   $("#metPre").textContent = r.table || "";
   const info = clone(i); delete info.t60_bands; $("#infoPre").textContent = JSON.stringify({...info, t60_bands: i.t60_bands}, null, 2);
   drawEnv(r.envelope); drawMap(r.display);
